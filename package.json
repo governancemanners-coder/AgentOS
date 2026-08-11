@@ -9,6 +9,7 @@
   "packageManager": "pnpm@10.30.3",
   "scripts": {
     "dev": "next dev",
+    "dev:suite": "node scripts/dev-suite.mjs",
     "build": "next build",
     "check:release": "node packages/agentos/scripts/check-release-consistency.mjs",
     "build:agentos-package": "pnpm check:release && node packages/agentos/scripts/run-prepack.mjs",

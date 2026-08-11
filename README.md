@@ -7,6 +7,10 @@
 
 Built on top of OpenClaw, the agent orchestration kernel.
 
+> **Bundled apps:** AgentOS also embeds **AionUI** and **Agent Office** in-shell
+> (sidebar → **Apps**), stitched in as-is. Run all three together with
+> `pnpm dev:suite`. See [docs/integration.md](docs/integration.md).
+
 <p>
   <a href="https://sapienx.app/agentos"><strong>Website</strong></a>
   ·
