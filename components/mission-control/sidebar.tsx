@@ -9,6 +9,7 @@ import type { LucideIcon } from "lucide-react";
 import {
   AlertTriangle,
   Bot,
+  Building2,
   CheckCircle2,
   ChevronDown,
   ChevronLeft,
@@ -20,10 +21,12 @@ import {
   Gauge,
   Inbox,
   KeyRound,
+  MessagesSquare,
   Plug,
   Plus,
   Settings2,
-  TerminalSquare
+  TerminalSquare,
+  Users
 } from "lucide-react";
 
 import { ChannelBindingPicker } from "@/components/mission-control/channel-binding-picker";
@@ -89,7 +92,7 @@ type AgentDraft = {
   channelIds: string[];
 };
 
-type SidebarSection = "overview" | "operations" | "system";
+type SidebarSection = "overview" | "operations" | "intelligence" | "apps" | "system";
 
 type SidebarItem = {
   label: string;
@@ -142,6 +145,8 @@ type MissionSidebarProps = {
 const sidebarSections: Array<{ id: SidebarSection; label: string }> = [
   { id: "overview", label: "Overview" },
   { id: "operations", label: "Operations" },
+  { id: "intelligence", label: "Intelligence" },
+  { id: "apps", label: "Apps" },
   { id: "system", label: "System" }
 ];
 
@@ -154,6 +159,9 @@ const sidebarItems: SidebarItem[] = [
   { label: "Accounts", href: "/accounts", icon: KeyRound, section: "operations" },
   { label: "Models", href: "/models", icon: Cpu, section: "operations" },
   { label: "Integrations", href: "/integrations", icon: Plug, section: "operations" },
+  { label: "Council", href: "/council", icon: Users, section: "intelligence" },
+  { label: "Agent Office", href: "/agent-office", icon: Building2, section: "apps" },
+  { label: "AionUI", href: "/aionui", icon: MessagesSquare, section: "apps" },
   { label: "Settings", href: "/settings", icon: Settings2, section: "system" },
   { label: "Diagnostics", href: "/settings#diagnostics", hash: "diagnostics", icon: TerminalSquare, section: "system" }
 ];

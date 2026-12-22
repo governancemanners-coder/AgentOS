@@ -498,7 +498,7 @@ test("OpenClaw local module imports do not introduce cycles", () => {
 test("sidebar exposes config-driven mission and admin navigation routes", () => {
   const source = readFileSync(path.join(rootDir, "components/mission-control/sidebar.tsx"), "utf8");
 
-  assert.match(source, /type SidebarSection = "overview" \| "operations" \| "system";/);
+  assert.match(source, /type SidebarSection = "overview" \| "operations" \| "intelligence" \| "apps" \| "system";/);
   assert.match(source, /type SidebarItem = \{[\s\S]*?href\?: string;[\s\S]*?icon: LucideIcon;[\s\S]*?section: SidebarSection;/);
   assert.match(source, /const sidebarItems: SidebarItem\[] = \[/);
   assert.match(source, /\{ label: "Mission Control", href: "\/", icon: Gauge, section: "overview" \}/);
@@ -507,6 +507,7 @@ test("sidebar exposes config-driven mission and admin navigation routes", () => 
   assert.match(source, /\{ label: "Files", href: "\/files", icon: FileText, section: "operations" \}/);
   assert.match(source, /\{ label: "Models", href: "\/models", icon: Cpu, section: "operations" \}/);
   assert.match(source, /\{ label: "Integrations", href: "\/integrations", icon: Plug, section: "operations" \}/);
+  assert.match(source, /\{ label: "Council", href: "\/council", icon: Users, section: "intelligence" \}/);
   assert.match(source, /\{ label: "Settings", href: "\/settings", icon: Settings2, section: "system" \}/);
   assert.match(source, /\{ label: "Diagnostics", href: "\/settings#diagnostics", hash: "diagnostics", icon: TerminalSquare, section: "system" \}/);
   assert.match(source, /onOpenWorkspaceCreate: \(\) => void;/);
